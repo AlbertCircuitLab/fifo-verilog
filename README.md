@@ -2,7 +2,7 @@
 [![simulate](https://github.com/AlbertCircuitLab/fifo-verilog/actions/workflows/sim.yml/badge.svg)](https://github.com/AlbertCircuitLab/fifo-verilog/actions/workflows/sim.yml)
 
 
-A synchronous FIFO (first in, first out buffer) written in Verilog and verified by simulation with Icarus Verilog. It holds 4 items of 8 bits, has `full` and `empty` flags, and refuses writes when full and reads when empty. It is checked by a directed testbench, a random testbench with a reference model, and a regression test added after a real bug slipped past the first testbench.
+A synchronous FIFO (first in, first out buffer) written in Verilog and verified by simulation with Icarus Verilog. It holds 4 items of 8 bits, has `full` and `empty` flags, and refuses writes when full and reads when empty. It is checked by a directed testbench, a random testbench with a reference model, and a regression test added after a  fault injection showed the first testbench missed a bug
 
 ## What a FIFO is
 
