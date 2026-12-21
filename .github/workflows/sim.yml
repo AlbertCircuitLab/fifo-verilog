@@ -1,0 +1,25 @@
+name: simulate
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Directed test
+        run: |
+          mkdir -p build
+          iverilog -o build/directed.vvp rtl/fifo_flags.v tb/tb_fifo_flags.v
+          vvp build/directed.vvp | tee directed.txt
+          grep -q "^PASS" directed.txt
+
+      - name: Random test
+        run: |
+          iverilog -o build/random.vvp rtl/fifo_flags.v tb/tb_fifo_rand.v
+          vvp build/random.vvp | tee random.txt
+          grep -q "^PASS" random.txt
